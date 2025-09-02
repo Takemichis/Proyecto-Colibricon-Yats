@@ -1,0 +1,15 @@
+.Logo {
+    width: 100px;
+    height: 100px;
+}
+
+.container {
+    display: grid;
+    grid-column: 1fr 1fr 1fr;
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+}
