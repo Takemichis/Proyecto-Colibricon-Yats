@@ -1,15 +1,787 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap');
+
+/* Reglas generales para prevenir el desbordamiento */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Evita la barra de desplazamiento horizontal */
+}
+.cardImg{
+    width: 100px;
+    height: 100px;
+
+}
+
+.Whatsapp {
+    color: green;
+    width: 25px;
+    height: 30px;
+}
+
+.Bttcontant {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+.btnContacto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px; /* espacio entre icono y texto */
+    background: linear-gradient(45deg, #25d366, #128c7e);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  
+  .btnContacto:hover {
+    background: linear-gradient(45deg, #20b954, #0f6d5c);
+    transform: translateY(-2px);
+  }
+  
+  .iconoWhatsapp {
+    font-size: 20px;
+  }
+
 .Logo {
     width: 100px;
     height: 100px;
+    border-radius: 50%;
+    padding: 5px;
 }
 
-.container {
-    display: grid;
-    grid-column: 1fr 1fr 1fr;
+.title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    height: 20px;
+    margin-right: 270px;
+    color: white;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
 }
 
 .header {
     display: flex;
-    flex-direction: row;
-    justify-content: left;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+    height: 100%;
 }
+
+.containerNav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    transition: background-color 0.3s ease; /* Add a smooth transition */
+}
+
+/* Add this new class */
+.containerNav.scrolled {
+    background-color: rgb(75, 74, 74); /* The gray background color */
+}
+
+
+.Navbar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    backdrop-filter: blur(0.7px);
+    width: auto;
+}
+
+.Navbar ul {
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    margin: 0;
+    gap:15px;
+}
+
+.Navbar ul li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.Navbar ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: 500;
+    font-family: "DM Mono", monospace;
+    padding: 10px;
+}
+
+.Navbar ul li a:hover {
+    text-decoration-line: underline;
+    background-color: gray;
+    border-radius: 20px;
+    font-family: "DM Mono", monospace;
+    color: white;
+}
+
+.BttcontantDesktop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 20px;
+}
+
+.BttcontantMobile {
+    display: none;
+}
+
+.mobileMenuIcon {
+    display: none;
+}
+.BttcontantDesktop {
+    display: none;
+  }
+
+/* --- ESTILOS DE CONTENIDO --- */
+
+.BienvenidaConFondo {
+    background-image: url('src/Componentes/Image/BarcosyPutas.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    background-attachment: fixed;
+    text-align: left; /* Alinea el texto a la izquierda en general */
+    padding-top: 100px; /* Espacio para el nav fijo */
+}
+
+.containerTittle {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alinea los elementos del título a la izquierda */
+    justify-content: center;
+    margin-top: 100px;
+    margin-left: 5%;
+    width: 400px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-family: "DM Mono", monospace;
+    z-index: 1;
+}
+
+.containerTittle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 242, 255, 0);
+    backdrop-filter: blur(0.5px);
+    -webkit-backdrop-filter: blur(1px);
+    z-index: -1;
+    border-radius: 10px;
+}
+
+.ContBtt2 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    font-family: "DM Mono", monospace;
+    margin-top: 20px;
+}
+
+.btn1, .btn2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: gray;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border-style: none;
+    font-family: "DM Mono", monospace;
+    cursor: pointer;
+}
+
+.containerAgencia {
+    background-color: gray;
+    width: 100%;
+    padding: 20px;
+    margin: 5px;
+    border-radius: 20px;
+}
+
+.containerAgencia h1 {
+    text-align: center;
+    font-size: 23px;
+    font-family: "DM Mono", monospace;
+    color: white;
+    margin: 0 0 20px 0;
+}
+
+.containerAgencia img {
+    height: 250px;
+    width: 250px;
+    border-radius: 15px;
+}
+
+.containerImg {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Permite que las imágenes se envuelvan en pantallas pequeñas */
+}
+
+.imgtext {
+    position: relative;
+    display: inline-block;
+    margin: 10px;
+}
+
+.textoculto1 {
+    position: absolute;
+    bottom: 0%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px;
+    font-family: "DM Mono", monospace;
+    border-radius: 5px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.imgtext:hover .textoculto1 {
+    visibility: visible;
+    opacity: 1;
+}
+.cardBody{
+    width: 100px;
+    height: 100px;
+}
+
+/* --- MEDIA QUERY PARA VISTA MÓVIL --- */
+
+
+
+.catalogoContainer{
+    padding: 40px 20px;
+    margin: 40px 5px;
+    background: linear-gradient(135deg, gray 0%, rgb(0, 0, 0) 100%);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.catalogoContainer h1{
+    text-align: center;
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    font-family: "DM Mono", monospace;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.filtros{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    font-family: "DM Mono", monospace;
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.filtros label{
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.opcionesCapacidad{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.opcionesCapacidad label{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.opcionesCapacidad label:hover{
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+}
+
+.opcionesCapacidad input[type="radio"]{
+    width: 18px;
+    height: 18px;
+    accent-color: #4CAF50;
+}
+
+.opcionesCapacidad input[type="radio"]:checked + span{
+    font-weight: bold;
+}
+
+.gridCards{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.cardYate{
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.cardYate:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+}
+
+.cardImg{
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.cardImg img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.cardYate:hover .cardImg img{
+    transform: scale(1.05);
+}
+
+.badgeCapacidad{
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cardBody {
+    padding: 10px;
+    display: grid;
+    height: auto;
+    /* Defines a grid with 2 columns, one for the title and one for the button */
+    grid-template-columns: 1fr 1fr;
+    /* Defines 2 rows, one for the title/button and one for the paragraph */
+    grid-template-rows: 1fr 1fr;
+    /* Names the areas so you can place elements easily */
+    grid-template-areas:
+        "title button"
+        "description description";
+}
+
+/* Places the title and button in their respective grid areas */
+.cardBody h3 {
+    grid-area: title;
+    margin: 0;
+    color: #333;
+    font-size: 1.4rem;
+    font-family: "DM Mono", monospace;
+    font-weight: 600;
+
+}
+
+/* Places the paragraph in the description grid area, spanning both columns */
+.cardBody p {
+    grid-area: description;
+    margin: 0;
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100%;
+    
+}
+
+/* Places the button in its grid area */
+.cardBody .btn1 {
+    grid-area: button;
+    align-self: center; /* Vertically centers the button with the title */
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    margin-left: 100px;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.cardBody .btn1:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(45deg, #5a6fd8, #6a4190);
+}
+
+/* --- Layout lanchas en 2 columnas --- */
+.lanchasLayout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: center;
+  }
+  
+  /* Carrusel */
+  .lanchaCarrusel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+  }
+  
+  .carruselBtn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+  }
+  
+  .carruselBtn:hover {
+    background: rgba(255, 255, 255, 0.4);
+  }
+  
+  .lanchaSlide {
+    max-width: 600px;
+    width: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .lanchaSlide img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+  }
+  
+  .lanchaSlideInfo {
+    padding: 15px;
+    text-align: center;
+  }
+  
+  .lanchaSlideInfo h3 {
+    margin: 10px 0;
+    font-size: 1.5rem;
+    color: #333;
+  }
+  
+  .lanchaSlideInfo p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 15px;
+  }
+  
+  /* Columna derecha */
+  .lanchasTexto {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    font-family: "DM Mono", monospace;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+  
+  .lanchasTexto h2 {
+    margin-bottom: 15px;
+  }
+  
+  .lanchasTexto p {
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+  }
+  .fadeSlideRight {
+    animation: fadeSlideRight 0.6s ease;
+  }
+  
+  /* animación entrada desde la izquierda */
+  .fadeSlideLeft {
+    animation: fadeSlideLeft 0.6s ease;
+  }
+  
+  /* keyframes: derecha -> centro */
+  @keyframes fadeSlideRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+  
+  /* keyframes: izquierda -> centro */
+  @keyframes fadeSlideLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+  .footer {
+    background: linear-gradient(180deg, #111, #000);
+    color: #bbb;
+    padding: 40px 20px;
+    text-align: center;
+    font-family: "DM Mono", monospace;
+    position: relative;
+  }
+  
+  .footer h3 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+  }
+  
+  .footer p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+  }
+  
+  .footer a {
+    color: #4CAF50;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .footer a:hover {
+    color: #76ff03;
+  }
+  
+  .footerSocial {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+  }
+  
+  .footerSocial a {
+    font-size: 20px;
+    color: #bbb;
+    transition: all 0.3s ease;
+  }
+  
+  .footerSocial a:hover {
+    color: #fff;
+    transform: scale(1.2);
+  }
+
+  @media screen and (max-width: 768px) {
+    .containerNav {
+        height: 80px; /* Ajusta la altura del nav para móvil */
+    }
+
+    .header {
+        justify-content: space-between;
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    .title {
+        display: none;
+    }
+
+    .ContLogo {
+        margin: 0;
+    }
+
+    .Logo {
+        width: 60px; /* Logo más pequeño en móvil */
+        height: 60px;
+    }
+
+    /* Navegación móvil */
+    .Navbar {
+        position: fixed;
+        top: 80px; /* Se abre debajo del header */
+        right: 0;
+        width: 60%;
+        background-color: #333;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0px;
+        border-radius: 0;
+        z-index: 100;
+        border-radius: 5px;
+        
+    }
+
+    .Navbar.abierto {
+        transform: translateX(0);
+    }
+
+    .Navbar ul {
+        flex-direction: column;
+        text-align: center;
+        width: 100%;
+        padding: 0;
+        gap: 6px;
+    }
+
+    .mobileMenuIcon {
+        display: block;
+        cursor: pointer;
+        font-size: 2rem;
+        color: white;
+        margin-right: 10px;
+    }
+
+    .BttcontantDesktop {
+        display: none;
+    }
+
+    .BttcontantMobile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    
+    .containerImg {
+        flex-direction: column;
+    }
+
+    .containerTittle {
+        align-items: center;
+        text-align: center;
+        margin: 100px auto 0 auto;
+        width: 90%;
+        margin-left: auto;
+    }
+
+    .ContBtt2 {
+        flex-direction: row;
+        padding: 20px;
+    }
+    .catalogoContainer{
+        padding: 20px 15px;
+        margin: 20px 5px;
+    }
+    
+    .catalogoContainer h1{
+        font-size: 2rem;
+    }
+    
+    .gridCards{
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .opcionesCapacidad{
+        gap: 15px;
+    }
+    
+    .opcionesCapacidad label{
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+    .lanchasLayout {
+        grid-template-columns: 1fr;
+      }
+      .lanchaSlide img {
+        height: 220px;
+      }
+      .BttcontantDesktop {
+        display: none;
+      }
+      .BttcontantMobile {
+        display: flex;
+      }
+}
+
+.scrollHidden {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .scrollVisible {
+    opacity: 1;
+    transform: translateY(0);
+  }
