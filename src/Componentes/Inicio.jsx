@@ -125,9 +125,9 @@ const lanchas = [
   },
 ];
 const motos = [
-  { id: 1, nombre: "Moto 1", capacidad: 2, imagen: Moto1 },
-  { id: 2, nombre: "Moto 2", capacidad: 2, imagen: Moto2 },
-  { id: 3, nombre: "Moto 3", capacidad: 3, imagen: Moto3 },
+  { id: 1, nombre: "Jetski 1", capacidad: 2, imagen: Moto1 },
+  { id: 2, nombre: "Jetski 2", capacidad: 2, imagen: Moto2 },
+  { id: 3, nombre: "Jetski 3", capacidad: 3, imagen: Moto3 },
 ];
 
 const handleTouchStart = (e) => {
@@ -254,7 +254,7 @@ useEffect(() => {
                 <a href="#lanchas">Lanchas</a>
               </li>
               <li>
-                <a href="#JestKi">Motos</a>
+                <a href="#JestKi">Jetski</a>
               </li>
               <li>
                 <a href="#acerca">Acerca de nosotros</a>
@@ -304,7 +304,7 @@ useEffect(() => {
 
       {/* AGENCIA */}
       <div ref={agenciaRef} className={styles.containerAgencia}>
-        <h1>nuestra agencia proporciona el mejor trato a nuestros clientes</h1>
+        <h1>Nuestra agencia proporciona el mejor trato a nuestros clientes</h1>
         <div className={styles.containerImg}>
           <div className={styles.imgtext}>
             <img src={TratoImg} alt="Trato" />
@@ -490,7 +490,7 @@ useEffect(() => {
 
       {/* MOTOS ACUÁTICAS */}
       <section ref={motosRef} id="JestKi" className={styles.catalogoContainer}>
-        <h1>Motos Acuáticas</h1>
+        <h1>Jet ski</h1>
         <div className={styles.gridCards}>
           {motos.map((moto) => (
             <article key={moto.id} className={styles.cardYate}>
